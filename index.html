@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AirportsCIP — FAA Grant & CIP Management for Airports</title>
-  <meta name="description" content="AirportsCIP helps airport grant managers track CIP projects, manage FAA grant lifecycles, auto-generate required forms, and stay compliant — all in one place." />
+  <meta name="description" content="AirportsCIP helps airport grant managers track CIP projects, manage FAA grant lifecycles, pre-fill required FAA forms, and stay compliant — all in one place." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -373,6 +373,33 @@
       font-size: 17px; font-weight: 600; color: rgba(255,255,255,0.88); margin-bottom: 10px;
     }
     .workflow-step p { font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.38); }
+
+
+    /* ─── PAYMENTS SHOWCASE (mockup) ─── */
+    .pay-points { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:1040px; margin:34px auto 0; }
+    .pay-point h3 { font-size:16px; font-weight:600; color:var(--navy); margin-bottom:6px; }
+    .pay-point p { font-size:14.5px; line-height:1.6; color:var(--text-muted); }
+    .pay-mock { background:#fff; padding:22px 24px 26px; font-family:inherit; }
+    .pay-toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; gap:12px; flex-wrap:wrap; }
+    .pay-title { font-size:18px; font-weight:700; color:var(--navy); }
+    .pay-tabs { display:flex; gap:6px; }
+    .pay-tab { font-size:12.5px; padding:6px 12px; border-radius:8px; background:#f1f5f9; color:#475569; font-weight:500; }
+    .pay-tab.on { background:#2563eb; color:#fff; }
+    .pay-add { font-size:12.5px; padding:7px 14px; border-radius:8px; background:#2563eb; color:#fff; font-weight:600; }
+    .pay-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+    .pay-stat { border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; }
+    .pay-stat b { display:block; font-size:19px; color:var(--navy); }
+    .pay-stat span { font-size:11.5px; color:#64748b; }
+    .pay-stat.warn b { color:#b45309; } .pay-stat.bad b { color:#dc2626; }
+    .pay-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .pay-table th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:#64748b; font-weight:600; padding:8px 10px; border-bottom:1px solid #e2e8f0; }
+    .pay-table td { padding:11px 10px; border-bottom:1px solid #f1f5f9; color:#334155; }
+    .pay-table td.amt { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; color:var(--navy); }
+    .pay-table th.amt { text-align:right; }
+    .pill { white-space:nowrap; display:inline-block; font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; }
+    .pill.over { background:#fee2e2; color:#b91c1c; } .pill.soon { background:#fef3c7; color:#92400e; }
+    .pill.ok { background:#e0f2fe; color:#075985; } .pill.paid { background:#dcfce7; color:#166534; }
+    @media (max-width: 760px) { .pay-mock { padding:16px 12px 18px; } .pay-table td, .pay-table th { padding:9px 5px; } .pay-points { grid-template-columns:1fr; } .pay-stats { grid-template-columns:repeat(2,1fr); } .pay-table .hide-sm { display:none; } }
 
     /* ─── GRANT MARKETPLACE ─── */
     .marketplace { background: var(--white); overflow: hidden; }
@@ -748,20 +775,41 @@
 
       <div class="feature">
         <div class="feature-num">04</div>
+        <h3>Invoices &amp; payments</h3>
+        <p>Every invoice from every project and vendor in one list, sorted by due date. Payment terms set each due date, alerts warn you before anything goes late, and a calendar shows the month ahead. Add an invoice in seconds, from anywhere.</p>
+        <span class="feature-pill">Due dates · Alerts · Calendar</span>
+      </div>
+
+      <div class="feature">
+        <div class="feature-num">05</div>
+        <h3>Cash-flow forecasting</h3>
+        <p>Plan monthly spending for every project across the fiscal year, then see actual payments land against the plan. Spot over- and under-runs early, and export to CSV for your finance team.</p>
+        <span class="feature-pill">Plan vs. actual · CSV export</span>
+      </div>
+
+      <div class="feature">
+        <div class="feature-num">06</div>
+        <h3>Contract drawdown</h3>
+        <p>Track earned, paid and remaining on every vendor contract, with change orders built in. Alerts flag a contract before it runs over, and paid invoices flow straight into your next drawdown request.</p>
+        <span class="feature-pill">Contracts · Change orders · Drawdowns</span>
+      </div>
+
+      <div class="feature">
+        <div class="feature-num">07</div>
         <h3>Streamlined workflows</h3>
         <p>Pre-fill the SF-424, 5100-100, and SF-270 straight from data you've already entered, turn paid invoices into drawdown requests in a click, and stay ahead of execution and closeout deadlines with automatic reminders. The recurring grant busywork runs in the background, so nothing slips and your team stays focused on the projects.</p>
         <span class="feature-pill">Forms · Drawdowns · Reminders</span>
       </div>
 
       <div class="feature">
-        <div class="feature-num">05</div>
+        <div class="feature-num">08</div>
         <h3>Visual grant lifecycle</h3>
         <p>Track every grant from Pre-Application through Closeout in a single view. Collapsible stage panels, status checklists, and document assignments at each step — nothing falls through the cracks.</p>
         <span class="feature-pill">Pre-App → Closeout</span>
       </div>
 
       <div class="feature">
-        <div class="feature-num">06</div>
+        <div class="feature-num">09</div>
         <h3>Tasks, teams, and vendors</h3>
         <p>Assign tasks with due dates to staff, consultants, and vendors — everyone sees exactly what they owe and when. Your consultants get their own vendor portal login, so documents and updates flow through one system instead of endless email chains.</p>
         <span class="feature-pill">Tasks · Vendor portal</span>
@@ -818,6 +866,57 @@
 </section>
 
 
+<!-- ── SHOWCASE: INVOICES & PAYMENTS ── -->
+<section class="showcase section" id="payments">
+  <div class="container">
+    <div class="showcase-header">
+      <div class="showcase-eyebrow">04 <span class="dot">·</span> Invoices &amp; payments</div>
+      <h2 class="section-heading">Every invoice, every due date,<br/><em>every dollar of drawdown.</em></h2>
+      <p class="showcase-sub">
+        Invoices from every project and every vendor land in one list, sorted by when they're due. Pay on time, see what's coming, and pull paid invoices straight into your next drawdown request.
+      </p>
+    </div>
+    <div class="showcase-frame">
+      <div class="showcase-chrome">
+        <span class="chrome-dot" style="background:#ff5f57" aria-hidden="true"></span>
+        <span class="chrome-dot" style="background:#febc2e" aria-hidden="true"></span>
+        <span class="chrome-dot" style="background:#28c840" aria-hidden="true"></span>
+        <div class="chrome-bar">app.airportscip.com / payments</div>
+      </div>
+      <div class="pay-mock" role="img" aria-label="Illustration of the AirportsCIP Payments page: invoices across all projects sorted by due date, with overdue, due soon and paid status, and totals.">
+        <div class="pay-toolbar">
+          <div class="pay-title">Payments</div>
+          <div class="pay-tabs"><span class="pay-tab on">List</span><span class="pay-tab">Calendar</span><span class="pay-tab">Cash Flow</span></div>
+          <span class="pay-add">+ Add Invoice</span>
+        </div>
+        <div class="pay-stats">
+          <div class="pay-stat bad"><b>$48,210.00</b><span>Overdue · 1 invoice</span></div>
+          <div class="pay-stat warn"><b>$312,640.50</b><span>Due in 7 days · 3 invoices</span></div>
+          <div class="pay-stat"><b>$1.27M</b><span>Open · 11 invoices</span></div>
+          <div class="pay-stat"><b>$2.94M</b><span>Paid this fiscal year</span></div>
+        </div>
+        <table class="pay-table">
+          <thead><tr><th>Due</th><th>Vendor</th><th class="hide-sm">Project</th><th class="hide-sm">Terms</th><th class="amt">Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Dec 3</td><td>Summit Engineering</td><td class="hide-sm">Runway 16/34 Rehabilitation</td><td class="hide-sm">Net 30</td><td class="amt">$48,210.00</td><td><span class="pill over">5d overdue</span></td></tr>
+            <tr><td>Dec 11</td><td>Ridgeline Paving Co.</td><td class="hide-sm">Runway 16/34 Rehabilitation</td><td class="hide-sm">Net 30</td><td class="amt">$286,415.25</td><td><span class="pill soon">Due in 3d</span></td></tr>
+            <tr><td>Dec 14</td><td>Alpine Airfield Lighting</td><td class="hide-sm">Taxiway A Lighting</td><td class="hide-sm">Net 45</td><td class="amt">$19,880.00</td><td><span class="pill soon">Due in 6d</span></td></tr>
+            <tr><td>Dec 15</td><td>Summit Engineering</td><td class="hide-sm">Terminal Apron Design</td><td class="hide-sm">Net 30</td><td class="amt">$6,345.25</td><td><span class="pill soon">Due in 7d</span></td></tr>
+            <tr><td>Jan 6</td><td>Westfield Surveying</td><td class="hide-sm">Master Plan Update</td><td class="hide-sm">Net 30</td><td class="amt">$12,750.00</td><td><span class="pill ok">Open</span></td></tr>
+            <tr><td>Nov 24</td><td>Ridgeline Paving Co.</td><td class="hide-sm">Runway 16/34 Rehabilitation</td><td class="hide-sm">Net 30</td><td class="amt">$402,118.40</td><td><span class="pill paid">Paid</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pay-points">
+      <div class="pay-point"><h3>Never miss a payment</h3><p>Payment terms set each due date, and alerts warn you before an invoice goes late. A calendar view shows the month ahead.</p></div>
+      <div class="pay-point"><h3>Forecast cash flow</h3><p>Plan monthly spending for every project by fiscal year, then compare it with what you actually paid. Export to CSV for finance.</p></div>
+      <div class="pay-point"><h3>Track every contract</h3><p>See earned, paid and remaining on each vendor contract, with change orders and alerts before a contract runs over.</p></div>
+    </div>
+  </div>
+</section>
+
+
 <!-- ── WORKFLOW ── -->
 <section class="workflow section" id="how-it-works">
   <div class="container">
@@ -858,8 +957,8 @@
         <div class="section-eyebrow">Grant Marketplace</div>
         <h2 class="section-heading">We don't just manage your grants —<br/><em>we help you find new ones.</em></h2>
         <p class="section-intro">
-          Our team continuously scans federal and state funding sources and posts the opportunities
-          your airport is eligible for, right inside AirportsCIP. Funding you'd otherwise miss shows up
+          Our team regularly reviews federal and state funding sources and posts the opportunities
+          airports like yours can pursue, right inside AirportsCIP. Funding you'd otherwise miss shows up
           in your account — no hunting across a dozen sites.
         </p>
 
@@ -872,7 +971,7 @@
               </svg>
             </span>
             <div>
-              <h3>Always current</h3>
+              <h3>Regularly updated</h3>
               <p>New opportunities added as our grant experts find them.</p>
             </div>
           </li>
@@ -885,8 +984,8 @@
               </svg>
             </span>
             <div>
-              <h3>Matched to your airport</h3>
-              <p>See what fits your projects and eligibility.</p>
+              <h3>Sorted by deadline</h3>
+              <p>See what's due next across federal and state programs, with every key date labeled.</p>
             </div>
           </li>
           <li class="marketplace-point">
@@ -901,6 +1000,18 @@
               <p>Move an opportunity straight into your grant pipeline and lifecycle.</p>
             </div>
           </li>
+          <li class="marketplace-point">
+            <span class="mp-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <polyline points="22 6 12 13 2 6"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Weekly deadline email</h3>
+              <p>Every Monday, a summary of what's due soon lands in your inbox.</p>
+            </div>
+          </li>
         </ul>
 
         <a class="btn-primary" href="/demo">
@@ -912,10 +1023,10 @@
       </div>
 
       <div class="marketplace-media">
-        <div class="mkt-panel" role="img" aria-label="Illustration of the Grant Marketplace inside AirportsCIP, showing matched funding opportunities your airport is eligible for, each with an estimated amount and application deadline.">
+        <div class="mkt-panel" role="img" aria-label="Illustration of the Grant Marketplace inside AirportsCIP, showing funding opportunities sorted by deadline, each with an estimated amount and labeled application deadline.">
           <div class="mkt-panel-head">
             <div class="mkt-panel-title"><span class="live"></span> Grant Marketplace</div>
-            <span class="mkt-panel-badge">5 new this week</span>
+            <span class="mkt-panel-badge">Sorted by deadline</span>
           </div>
 
           <div class="opp-card">
@@ -926,11 +1037,11 @@
                   <circle cx="12" cy="12" r="9"/>
                   <polyline points="12 7 12 12 16 14"/>
                 </svg>
-                Closes Aug 15, 2026
+                Application: Feb 28, 2027
               </span>
             </div>
             <h4 class="opp-name">AIP — Runway Rehabilitation</h4>
-            <p class="opp-meta">Matched to Pine Valley Airfield <span class="ok">· Eligible</span></p>
+            <p class="opp-meta">Federal · Airport Improvement Program</p>
             <div class="opp-foot">
               <div class="opp-amount"><strong>$4.2M</strong><span>Est. federal share</span></div>
               <a class="opp-btn" href="/demo">
@@ -946,7 +1057,7 @@
             <div>
               <span class="opp-tag">State</span>
               <h4 class="opp-name">Aviation Grant — Taxiway Lighting</h4>
-              <p class="opp-meta">Matched to your CIP <span class="ok">· Eligible</span></p>
+              <p class="opp-meta">State aviation program</p>
             </div>
             <div class="opp-amount"><strong>$850K</strong><span>Est. award</span></div>
           </div>
@@ -964,7 +1075,7 @@
     <div class="cred-label">Built around real FAA requirements</div>
     <div class="cred-grid">
       <div class="cred-item">
-        <div class="cred-num">256</div>
+        <div class="cred-num">247</div>
         <div class="cred-desc">FAA work codes integrated</div>
       </div>
       <div class="cred-item">
@@ -973,7 +1084,7 @@
       </div>
       <div class="cred-item">
         <div class="cred-num">3</div>
-        <div class="cred-desc">FAA forms auto-generated from your data</div>
+        <div class="cred-desc">FAA forms pre-filled from your data</div>
       </div>
       <div class="cred-item">
         <div class="cred-num">AIP + BIL</div>
@@ -991,7 +1102,7 @@
       <h2 class="section-heading">Built by people who've sat on <em>the FAA side of the table</em></h2>
       <p>
         AirportsCIP was built by former FAA airport planners who've prepared grant applications
-        and managed CIPs for airports nationwide &mdash; including a decade at FAA Headquarters
+        and managed CIPs for airports nationwide &mdash; including years at FAA Headquarters
         working on the AIP program itself. We built the tool we always wished sponsors had.
       </p>
     </div>
