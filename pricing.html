@@ -738,8 +738,8 @@
   var PRICING = {
     cat1: { label: "Unclassified, Basic & Local",            basic: 10000, advanced: 20000, premium: 30000 },
     cat2: { label: "National, Regional & Nonhub",            basic: 20000, advanced: 50000, premium: 80000 },
-    smallhub: { label: "Small Hub",                         basic: 30000, advanced: 75000, premium: 120000 },
-    cat3: { label: "Medium & Large Hub",                     custom: true }
+    smallhub: { label: "Small Hub",                         basic: 30000, advanced: 75000, noPremium: true },
+    cat3: { label: "Medium & Large Hub",                     custom: true, noPremium: true }
   };
   var PLANS = ["basic", "advanced", "premium"];
 
@@ -760,7 +760,24 @@
       var amt = document.querySelector('[data-price="' + plan + '"]');
       var per = amt.parentElement.querySelector(".plan-price-period");
       var btn = document.querySelector('[data-cta="' + plan + '"]');
-      if (p.custom) {
+      var note = amt.closest(".pricing-card") && amt.closest(".pricing-card").querySelector(".plan-price-note");
+      if (note) {
+        if (!note.dataset.orig) note.dataset.orig = note.innerHTML;
+        note.innerHTML = note.dataset.orig;
+      }
+      btn.style.pointerEvents = "";
+      btn.style.opacity = "";
+      btn.removeAttribute("aria-disabled");
+      if (plan === "premium" && p.noPremium) {
+        // Done-for-you Premium isn't offered to hub airports (small, medium, large) for now.
+        amt.textContent = "\u2014";
+        per.style.display = "none";
+        btn.textContent = "Not available for hub airports";
+        if (note) note.textContent = "Not currently offered to hub airports";
+        btn.style.pointerEvents = "none";
+        btn.style.opacity = "0.55";
+        btn.setAttribute("aria-disabled", "true");
+      } else if (p.custom) {
         amt.textContent = "Custom";
         per.style.display = "none";
         btn.textContent = "Talk to Us";
