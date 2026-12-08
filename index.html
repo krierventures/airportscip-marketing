@@ -374,6 +374,33 @@
     }
     .workflow-step p { font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.38); }
 
+
+    /* ─── PAYMENTS SHOWCASE (mockup) ─── */
+    .pay-points { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:1040px; margin:34px auto 0; }
+    .pay-point h3 { font-size:16px; font-weight:600; color:var(--navy); margin-bottom:6px; }
+    .pay-point p { font-size:14.5px; line-height:1.6; color:var(--text-muted); }
+    .pay-mock { background:#fff; padding:22px 24px 26px; font-family:inherit; }
+    .pay-toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; gap:12px; flex-wrap:wrap; }
+    .pay-title { font-size:18px; font-weight:700; color:var(--navy); }
+    .pay-tabs { display:flex; gap:6px; }
+    .pay-tab { font-size:12.5px; padding:6px 12px; border-radius:8px; background:#f1f5f9; color:#475569; font-weight:500; }
+    .pay-tab.on { background:#2563eb; color:#fff; }
+    .pay-add { font-size:12.5px; padding:7px 14px; border-radius:8px; background:#2563eb; color:#fff; font-weight:600; }
+    .pay-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+    .pay-stat { border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; }
+    .pay-stat b { display:block; font-size:19px; color:var(--navy); }
+    .pay-stat span { font-size:11.5px; color:#64748b; }
+    .pay-stat.warn b { color:#b45309; } .pay-stat.bad b { color:#dc2626; }
+    .pay-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .pay-table th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:#64748b; font-weight:600; padding:8px 10px; border-bottom:1px solid #e2e8f0; }
+    .pay-table td { padding:11px 10px; border-bottom:1px solid #f1f5f9; color:#334155; }
+    .pay-table td.amt { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; color:var(--navy); }
+    .pay-table th.amt { text-align:right; }
+    .pill { white-space:nowrap; display:inline-block; font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; }
+    .pill.over { background:#fee2e2; color:#b91c1c; } .pill.soon { background:#fef3c7; color:#92400e; }
+    .pill.ok { background:#e0f2fe; color:#075985; } .pill.paid { background:#dcfce7; color:#166534; }
+    @media (max-width: 760px) { .pay-mock { padding:16px 12px 18px; } .pay-table td, .pay-table th { padding:9px 5px; } .pay-points { grid-template-columns:1fr; } .pay-stats { grid-template-columns:repeat(2,1fr); } .pay-table .hide-sm { display:none; } }
+
     /* ─── GRANT MARKETPLACE ─── */
     .marketplace { background: var(--white); overflow: hidden; }
     .marketplace-inner {
@@ -834,6 +861,57 @@
         <div class="chrome-bar">app.airportscip.com / portal</div>
       </div>
       <img class="showcase-img" src="/app-portal.jpg" alt="AirportsCIP vendor portal showing a consultant's inbox with a threaded project conversation and reply box, plus tabs for tasks, invoices, and projects" />
+    </div>
+  </div>
+</section>
+
+
+<!-- ── SHOWCASE: INVOICES & PAYMENTS ── -->
+<section class="showcase section" id="payments">
+  <div class="container">
+    <div class="showcase-header">
+      <div class="showcase-eyebrow">04 <span class="dot">·</span> Invoices &amp; payments</div>
+      <h2 class="section-heading">Every invoice, every due date,<br/><em>every dollar of drawdown.</em></h2>
+      <p class="showcase-sub">
+        Invoices from every project and every vendor land in one list, sorted by when they're due. Pay on time, see what's coming, and pull paid invoices straight into your next drawdown request.
+      </p>
+    </div>
+    <div class="showcase-frame">
+      <div class="showcase-chrome">
+        <span class="chrome-dot" style="background:#ff5f57" aria-hidden="true"></span>
+        <span class="chrome-dot" style="background:#febc2e" aria-hidden="true"></span>
+        <span class="chrome-dot" style="background:#28c840" aria-hidden="true"></span>
+        <div class="chrome-bar">app.airportscip.com / payments</div>
+      </div>
+      <div class="pay-mock" role="img" aria-label="Illustration of the AirportsCIP Payments page: invoices across all projects sorted by due date, with overdue, due soon and paid status, and totals.">
+        <div class="pay-toolbar">
+          <div class="pay-title">Payments</div>
+          <div class="pay-tabs"><span class="pay-tab on">List</span><span class="pay-tab">Calendar</span><span class="pay-tab">Cash Flow</span></div>
+          <span class="pay-add">+ Add Invoice</span>
+        </div>
+        <div class="pay-stats">
+          <div class="pay-stat bad"><b>$48,210.00</b><span>Overdue · 1 invoice</span></div>
+          <div class="pay-stat warn"><b>$312,640.50</b><span>Due in 7 days · 3 invoices</span></div>
+          <div class="pay-stat"><b>$1.27M</b><span>Open · 11 invoices</span></div>
+          <div class="pay-stat"><b>$2.94M</b><span>Paid this fiscal year</span></div>
+        </div>
+        <table class="pay-table">
+          <thead><tr><th>Due</th><th>Vendor</th><th class="hide-sm">Project</th><th class="hide-sm">Terms</th><th class="amt">Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Dec 3</td><td>Summit Engineering</td><td class="hide-sm">Runway 16/34 Rehabilitation</td><td class="hide-sm">Net 30</td><td class="amt">$48,210.00</td><td><span class="pill over">5d overdue</span></td></tr>
+            <tr><td>Dec 11</td><td>Ridgeline Paving Co.</td><td class="hide-sm">Runway 16/34 Rehabilitation</td><td class="hide-sm">Net 30</td><td class="amt">$286,415.25</td><td><span class="pill soon">Due in 3d</span></td></tr>
+            <tr><td>Dec 14</td><td>Alpine Airfield Lighting</td><td class="hide-sm">Taxiway A Lighting</td><td class="hide-sm">Net 45</td><td class="amt">$19,880.00</td><td><span class="pill soon">Due in 6d</span></td></tr>
+            <tr><td>Dec 15</td><td>Summit Engineering</td><td class="hide-sm">Terminal Apron Design</td><td class="hide-sm">Net 30</td><td class="amt">$6,345.25</td><td><span class="pill soon">Due in 7d</span></td></tr>
+            <tr><td>Jan 6</td><td>Westfield Surveying</td><td class="hide-sm">Master Plan Update</td><td class="hide-sm">Net 30</td><td class="amt">$12,750.00</td><td><span class="pill ok">Open</span></td></tr>
+            <tr><td>Nov 24</td><td>Ridgeline Paving Co.</td><td class="hide-sm">Runway 16/34 Rehabilitation</td><td class="hide-sm">Net 30</td><td class="amt">$402,118.40</td><td><span class="pill paid">Paid</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pay-points">
+      <div class="pay-point"><h3>Never miss a payment</h3><p>Payment terms set each due date, and alerts warn you before an invoice goes late. A calendar view shows the month ahead.</p></div>
+      <div class="pay-point"><h3>Forecast cash flow</h3><p>Plan monthly spending for every project by fiscal year, then compare it with what you actually paid. Export to CSV for finance.</p></div>
+      <div class="pay-point"><h3>Track every contract</h3><p>See earned, paid and remaining on each vendor contract, with change orders and alerts before a contract runs over.</p></div>
     </div>
   </div>
 </section>
