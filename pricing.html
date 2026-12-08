@@ -733,11 +733,12 @@
   // Single source of truth for prices — edit here only.
   // Categories come precomputed in the data file ("cat" 1/2/3):
   //   1 = Unclassified, Basic & Local (nonprimary asset roles)
-  //   2 = National, Regional, Nonhub & Small Hub
+  //   2 = National, Regional, Nonhub & Small Hub (Small Hub is priced separately via role)
   //   3 = Medium & Large Hub (custom pricing)
   var PRICING = {
     cat1: { label: "Unclassified, Basic & Local",            basic: 10000, advanced: 20000, premium: 30000 },
-    cat2: { label: "National, Regional, Nonhub & Small Hub", basic: 20000, advanced: 50000, premium: 80000 },
+    cat2: { label: "National, Regional & Nonhub",            basic: 20000, advanced: 50000, premium: 80000 },
+    smallhub: { label: "Small Hub",                         basic: 30000, advanced: 75000, premium: 120000 },
     cat3: { label: "Medium & Large Hub",                     custom: true }
   };
   var PLANS = ["basic", "advanced", "premium"];
@@ -853,7 +854,7 @@
   // ── Selection chip ──
   function select(a) {
     if (!a) return;
-    var bucket = "cat" + (a.cat || 2);
+    var bucket = a.role === "Small Hub" ? "smallhub" : "cat" + (a.cat || 2);
     hideDropdown();
     input.value = "";
     chip.innerHTML = "<span><strong>" + esc(a.name) + " (" + esc(a.locid) + ")</strong> &mdash; " +
