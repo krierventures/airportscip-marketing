@@ -48,11 +48,8 @@
       max-width: var(--max-w); margin: 0 auto; padding: 0 2rem;
       height: 64px; display: flex; align-items: center; justify-content: space-between;
     }
-    .nav-logo { display: flex; align-items: flex-end; gap: 10px; text-decoration: none; }
-    .nav-logo-mark { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .nav-logo-mark img { width: 40px; height: 40px; object-fit: contain; display: block; }
-    .nav-logo-name { font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: #fff; letter-spacing: 0.01em; line-height: 1; padding-bottom: 3px; }
-    .nav-logo-name span { color: #93c5fd; }
+    .nav-logo { display: block; flex-shrink: 0; }
+    .nav-logo img { height: 35px; width: auto; display: block; transform: translateY(2px); }
     .nav-links { display: flex; align-items: center; gap: 2rem; }
     .nav-links a { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.65); text-decoration: none; transition: color .15s; }
     .nav-links a:hover { color: #fff; }
@@ -335,8 +332,7 @@
     }
     @media (max-width: 560px) {
       .nav-inner { padding: 0 1rem; }
-      .nav-logo-mark, .nav-logo-mark img { width: 32px; height: 32px; }
-      .nav-logo-name { font-size: 18px; padding-bottom: 2px; }
+      .nav-logo img { height: 23px; }
       .nav-right { gap: 8px; }
       .nav-signin { padding: 8px 12px; white-space: nowrap; }
       .btn-nav { padding: 8px 12px; }
@@ -348,12 +344,7 @@
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
-    <a class="nav-logo" href="/">
-      <div class="nav-logo-mark">
-        <img src="/logo.png" alt="AirportsCIP logo" />
-      </div>
-      <span class="nav-logo-name">Airports<span>CIP</span></span>
-    </a>
+    <a class="nav-logo" href="/"><img src="/wordmark-white.png" width="190" height="35" alt="AirportsCIP" /></a>
     <div class="nav-links">
       <a href="/#features">Features</a>
       <a href="/#how-it-works">How it works</a>
