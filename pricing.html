@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pricing — AirportsCIP</title>
-  <meta name="description" content="Look up your airport's yearly price for FAA grant and CIP management: the software on its own, with expert review, or with our team working your CIP and grants." />
+  <meta name="description" content="Simple, transparent pricing for FAA grant and CIP management. Software, expert review, or full-service consulting — choose the right level for your airport." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -67,65 +67,61 @@
     .btn-nav:hover { background: var(--blue-light); }
 
     /* ── HERO ── */
-    .pricing-hero { background: var(--navy); padding: 60px 2rem 64px; text-align: center; position: relative; z-index: 5; }
-    .pricing-hero-inner { max-width: 660px; margin: 0 auto; }
+    .pricing-hero {
+      background: var(--navy); padding: 48px 2rem 56px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .pricing-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, transparent, transparent 119px, rgba(255,255,255,0.018) 119px, rgba(255,255,255,0.018) 120px);
+      pointer-events: none;
+    }
+    .pricing-hero-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
     .section-eyebrow {
       font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
       color: #93c5fd; margin-bottom: 14px; display: block;
     }
     .pricing-hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(34px, 5vw, 54px); font-weight: 600;
-      line-height: 1.1; letter-spacing: -0.02em; color: #fff; margin-bottom: 16px;
+      font-size: clamp(36px, 5vw, 58px); font-weight: 600;
+      line-height: 1.1; letter-spacing: -0.02em; color: #fff; margin-bottom: 18px;
     }
-    .pricing-hero-sub { font-size: 18px; color: rgba(255,255,255,0.78); line-height: 1.6; margin-bottom: 30px; }
+    .pricing-hero h1 em { font-style: italic; color: #93c5fd; }
+    .pricing-hero-sub {
+      font-size: 18px; color: rgba(255,255,255,0.55); line-height: 1.65;
+    }
 
-    /* ── PLANS ── */
-    .pricing-section { padding: 56px 2rem 88px; background: var(--gray-50); scroll-margin-top: 64px; }
-    .plans { max-width: var(--max-w); margin: 0 auto; }
-    .plans h2, .rates h2 {
-      font-family: var(--font-serif); font-size: clamp(26px, 3.2vw, 36px); font-weight: 600;
-      letter-spacing: -0.02em; line-height: 1.2; color: var(--navy);
-    }
-    .plans-sub { font-size: 16px; color: var(--text-muted); margin: 8px 0 28px; max-width: 700px; }
-    .linkbtn {
-      border: 0; background: none; padding: 0; cursor: pointer; font: inherit;
-      color: var(--blue); text-decoration: underline;
+    /* ── PRICING CARDS ── */
+    .pricing-section { padding: 48px 2rem 96px; background: var(--gray-50); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: var(--max-w); margin: 0 auto;
+      align-items: start;
     }
     .pricing-card {
       background: var(--white); border: 1px solid var(--gray-200);
-      border-radius: var(--r-xl); padding: 36px; display: flex; flex-direction: column;
+      border-radius: var(--r-xl); padding: 40px 36px;
+      position: relative;
+      transition: transform .2s, box-shadow .2s;
     }
-    .pricing-card .btn-plan { margin-top: auto; }
-    .team-card { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 48px; border: 2px solid var(--blue); padding: 40px; }
-    .team-card[hidden] { display: none; }
-    .team-card .plan-tagline { font-size: clamp(26px, 3vw, 34px); line-height: 1.18; margin-bottom: 14px; }
-    .team-card .plan-price-amount { font-size: 64px; }
-    .team-card .plan-features { margin-bottom: 0; }
-    .team-card .btn-plan { margin-top: 0; }
-    .team-lead { font-size: 16px; color: var(--text-muted); margin-bottom: 28px; }
-    .team-alt { font-size: 15px; color: var(--text-muted); margin-bottom: 24px; }
-    .team-alt strong { color: var(--navy); font-weight: 600; }
-    .team-alt a { color: var(--blue); }
-    #self-title { scroll-margin-top: 88px; }
-    .team-cred { font-size: 14px; color: var(--text-muted); margin-top: 16px; }
-    .plans h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 600; color: var(--navy); margin: 48px 0 18px; }
-    .self-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
-
-    /* ── EVERY PRICE ── */
-    .rates { max-width: var(--max-w); margin: 72px auto 0; }
-    .rates > p { font-size: 16px; color: var(--text-muted); margin: 8px 0 24px; max-width: 700px; }
-    .rates table { width: 100%; border-collapse: collapse; background: var(--white); }
-    .rates th, .rates td { padding: 18px 20px; text-align: left; border-bottom: 1px solid var(--gray-200); vertical-align: top; }
-    .rates thead th { font-size: 14px; font-weight: 600; color: var(--navy); border-bottom: 2px solid var(--navy); vertical-align: bottom; }
-    .rates thead span, .rates tbody th span { display: block; font-size: 13.5px; font-weight: 400; color: var(--text-muted); }
-    .rates tbody th { font-size: 16px; font-weight: 600; color: var(--navy); }
-    .rates td { font-size: 20px; font-weight: 600; color: var(--navy); white-space: nowrap; }
-    .rates td.na { font-size: 14px; font-weight: 400; color: var(--text-muted); white-space: normal; }
-    .rates tr.mine th, .rates tr.mine td { background: #dbeafe; }
-
+    .pricing-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(12,31,63,0.1); }
+    .pricing-card.featured {
+      border: 2px solid var(--blue);
+      padding-top: 52px;
+    }
+    .featured-badge {
+      position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      background: var(--blue); color: #fff;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 6px 20px; border-radius: 0 0 10px 10px;
+      white-space: nowrap;
+    }
     .plan-name {
-      font-size: 16px; font-weight: 600; color: var(--blue); margin-bottom: 8px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 10px;
     }
     .plan-tagline {
       font-family: var(--font-serif); font-size: 22px; font-weight: 600;
@@ -142,12 +138,15 @@
       font-size: 14px; color: var(--text-muted); font-weight: 500;
     }
     .plan-price-note {
-      font-size: 13px; color: var(--text-muted); margin-bottom: 24px;
+      font-size: 13px; color: var(--text-muted); margin-bottom: 32px;
     }
     .plan-divider {
       height: 1px; background: var(--gray-100); margin-bottom: 28px;
     }
-    .plan-includes-label { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+    .plan-includes-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--gray-400); margin-bottom: 16px;
+    }
     .plan-features { list-style: none; margin-bottom: 36px; }
     .plan-features li {
       display: flex; align-items: flex-start; gap: 10px;
@@ -194,6 +193,7 @@
       font-weight: 600; letter-spacing: -0.02em; color: var(--navy);
       margin-bottom: 48px; text-align: center;
     }
+    .compare-section h2 em { font-style: italic; color: var(--blue); }
     .compare-table { width: 100%; border-collapse: collapse; max-width: 900px; margin: 0 auto; }
     .compare-table th {
       padding: 14px 20px; font-size: 13px; font-weight: 600;
@@ -235,7 +235,7 @@
       text-align: center; margin-bottom: 56px;
     }
     .faq-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
       gap: 32px; max-width: 960px; margin: 0 auto;
     }
     .faq-item { padding: 28px 32px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--r-xl); }
@@ -284,14 +284,16 @@
     .footer-copy { font-size: 12px; color: rgba(255,255,255,0.15); }
 
     /* ── AIRPORT FINDER ── */
-    .finder-search { position: relative; max-width: 560px; margin: 0 auto; }
+    .pricing-finder { max-width: 640px; margin: 0 auto 56px; text-align: center; }
+    .finder-heading { font-family: var(--font-serif); font-size: 24px; font-weight: 600; margin-bottom: 16px; }
+    .finder-search { position: relative; }
     #airport-search {
-      width: 100%; padding: 17px 20px; font: inherit; font-size: 17px;
-      border: 2px solid var(--white); border-radius: var(--r);
-      background: var(--white); color: var(--text); outline: none;
+      width: 100%; padding: 13px 18px; font: inherit; font-size: 15px;
+      border: 1.5px solid var(--gray-200); border-radius: var(--r);
+      background: var(--white); color: var(--text); outline: none; transition: border-color .15s;
     }
-    #airport-search::placeholder { color: var(--gray-500); }
-    #airport-search:focus { border-color: var(--blue-light); box-shadow: 0 0 0 4px rgba(59,130,246,0.4); }
+    #airport-search::placeholder { color: var(--gray-400); }
+    #airport-search:focus { border-color: var(--blue); }
     .finder-dropdown {
       position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 50;
       background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--r);
@@ -306,36 +308,29 @@
     .finder-option .opt-meta { color: var(--gray-500); }
     .finder-notfound { padding: 14px 16px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
     .finder-notfound a { color: var(--blue); }
-    .finder-fineprint { margin-top: 14px; font-size: 14px; color: rgba(255,255,255,0.7); }
+    .finder-chip {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 8px 16px;
+      background: var(--blue-pale); border: 1px solid #bfdbfe; border-radius: 999px;
+      font-size: 14px; color: var(--text); text-align: left;
+    }
+    .finder-chip[hidden] { display: none; }
+    .finder-chip strong { font-weight: 600; }
+    .finder-chip-clear {
+      border: 0; background: none; cursor: pointer; font: inherit; font-size: 17px;
+      line-height: 1; color: var(--gray-500); padding: 0 2px;
+    }
+    .finder-chip-clear:hover { color: var(--text); }
+    .finder-fineprint { margin-top: 14px; font-size: 12.5px; color: var(--gray-400); }
 
     @media (max-width: 900px) {
-      .team-card { grid-template-columns: minmax(0,1fr); gap: 32px; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; }
+      .pricing-card.featured { padding-top: 52px; }
       .nav-links { display: none; }
       .faq-grid { grid-template-columns: 1fr; }
       .compare-table { font-size: 13px; }
       .compare-table th, .compare-table td { padding: 12px 12px; }
     }
-    @media (max-width: 700px) {
-      .self-grid { grid-template-columns: minmax(0,1fr); }
-    }
     @media (max-width: 560px) {
-      .pricing-hero { padding: 44px 1.25rem 48px; }
-      .pricing-section { padding: 40px 1.25rem 64px; }
-      .pricing-card, .team-card { padding: 28px 22px; }
-      .rates th, .rates td { padding: 14px 6px; }
-      .compare-section { padding: 56px 1.25rem 64px; }
-      .compare-section .container { padding: 0; }
-      .compare-table th, .compare-table td { padding: 12px 4px; }
-      .compare-table th:not(:first-child) { width: 74px; font-size: 13px; text-transform: none; letter-spacing: 0; }
-      .compare-table .soon-pill { white-space: normal; border-radius: 8px; padding: 2px 6px; }
-      .faq-section { padding: 56px 1.25rem 64px; }
-      .faq-section .container { padding: 0; }
-      .rates thead th { font-size: 13px; }
-      .rates thead span { display: none; }
-      .rates tbody th { font-size: 14px; }
-      .rates tbody th span { font-size: 13px; }
-      .rates td { font-size: 16px; }
-      .rates td.na { font-size: 13px; }
       .nav-inner { padding: 0 1rem; }
       .nav-logo img { height: 23px; }
       .nav-right { gap: 8px; }
@@ -362,94 +357,46 @@
   </div>
 </nav>
 
-<!-- HERO + AIRPORT FINDER -->
+<!-- HERO -->
 <section class="pricing-hero">
   <div class="pricing-hero-inner">
-    <h1>Find your airport's price</h1>
+    <h1>The right level of support<br/><em>for your airport</em></h1>
     <p class="pricing-hero-sub">
-      Smaller airports pay less. Look yours up to see one flat yearly price, for the software
-      alone or with our team working your CIP and grants alongside you.
+      Start with the software. Add expert review. Or let us handle the grants entirely.
+      Every plan includes unlimited staff access and full CIP management.
     </p>
-    <div class="finder-search">
-      <input id="airport-search" type="text" placeholder="Airport code, name or city"
-             autocomplete="off" spellcheck="false" aria-label="Find your airport's price" />
-      <div id="finder-dropdown" class="finder-dropdown" hidden></div>
-    </div>
-    <p class="finder-fineprint">Prices follow your airport's role in the FAA's NPIAS. We already have it on file.</p>
   </div>
 </section>
 
-<!-- PLANS -->
-<section class="pricing-section" id="plans">
-  <div class="plans">
-    <div aria-live="polite">
-      <h2 id="plans-title">More than software: a team that works your grants</h2>
-      <p class="plans-sub" id="plans-sub">These are our starting prices, which cover most general aviation airports. Look yours up above for the exact number.</p>
+<!-- PRICING CARDS -->
+<section class="pricing-section">
+
+  <!-- AIRPORT FINDER -->
+  <div class="pricing-finder">
+    <h3 class="finder-heading">Find your airport's pricing</h3>
+    <div class="finder-search">
+      <input id="airport-search" type="text" placeholder="Enter your LOCID (e.g. TPH)"
+             autocomplete="off" spellcheck="false" aria-label="Find your airport's pricing" />
+      <div id="finder-dropdown" class="finder-dropdown" hidden></div>
     </div>
+    <div id="finder-chip" class="finder-chip" hidden></div>
+    <p class="finder-fineprint">Pricing based on your airport's NPIAS role &mdash; not sure? We'll confirm on your demo call.</p>
+  </div>
 
-    <!-- PREMIUM -->
-    <div class="pricing-card team-card" data-card="premium">
-      <div>
-        <div class="plan-name">Premium</div>
-        <div class="plan-tagline">Our team works your CIP and grants, start to finish</div>
-        <p class="team-lead">You get the software and the people to run it. We do the work, and you follow every step in AirportsCIP.</p>
-        <div class="plan-price">
-          <span class="plan-price-period" data-from>from</span>
-          <span class="plan-price-amount" data-price="premium">$30K</span>
-          <span class="plan-price-period" data-per>/ year</span>
-        </div>
-        <div class="plan-price-note">Billed annually, software and unlimited staff seats included</div>
-        <p class="team-alt">Only need the software? It's <span id="alt-from">from </span><strong id="alt-price">$10K</strong> a year. <a href="#self-title">See software plans</a></p>
-        <a class="btn-plan btn-plan-filled" data-cta="premium" href="/demo">Talk to our team</a>
-        <p class="team-cred">Our team has more than a decade of experience at the FAA.</p>
+  <div class="pricing-grid">
+
+    <!-- BASIC -->
+    <div class="pricing-card">
+      <div class="plan-name">Basic</div>
+      <div class="plan-tagline">Powerful software,<br/>your team in control</div>
+      <div class="plan-price">
+        <span class="plan-price-amount" data-price="basic">$20K</span>
+        <span class="plan-price-period">/ year</span>
       </div>
-      <div>
-        <div class="plan-includes-label">Everything in Advanced, plus</div>
-        <ul class="plan-features">
-        <li>
-          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span><strong>Done-for-you management by FAA grant &amp; CIP experts</strong> — your whole program, formulation through closeout, run directly in AirportsCIP</span>
-        </li>
-        <li>
-          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span><strong>We prepare and submit grant applications</strong> on your behalf, and handle drawdowns and closeout</span>
-        </li>
-        <li>
-          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span><strong>Flat annual fee — not consultant hourly rates.</strong> No surprise invoices, just a price you can plan around</span>
-        </li>
-        <li>
-          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span>Project exhibit development included, as needed</span>
-        </li>
-        <li>
-          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span>Dedicated account manager and direct phone access</span>
-        </li>
-        <li>
-          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span><strong>Priority support</strong> — need something above and beyond? No sweat, we've got it</span>
-        </li>
-      </ul>
-      </div>
-    </div>
-
-    <h3 id="self-title">Have staff to run it? Start with the software.</h3>
-    <div class="self-grid">
-
-      <!-- BASIC -->
-      <div class="pricing-card" data-card="basic">
-        <div class="plan-name">Basic</div>
-        <div class="plan-tagline">Powerful software, your team in control</div>
-        <div class="plan-price">
-          <span class="plan-price-period" data-from>from</span>
-          <span class="plan-price-amount" data-price="basic">$10K</span>
-          <span class="plan-price-period" data-per>/ year</span>
-        </div>
-        <div class="plan-price-note">Billed annually, unlimited staff seats included</div>
-        <div class="plan-divider"></div>
-        <div class="plan-includes-label">What's included</div>
-        <ul class="plan-features">
+      <div class="plan-price-note">Billed annually &mdash; unlimited staff seats included</div>
+      <div class="plan-divider"></div>
+      <div class="plan-includes-label">What's included</div>
+      <ul class="plan-features">
         <li>
           <span class="check check-blue"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span>Full CIP and grant management platform</span>
@@ -495,22 +442,22 @@
           <span>Email support</span>
         </li>
       </ul>
-        <a class="btn-plan btn-plan-outline" data-cta="basic" href="/demo">Request a Demo</a>
-      </div>
+      <a class="btn-plan btn-plan-outline" data-cta="basic" href="/demo">Request a Demo</a>
+    </div>
 
-      <!-- ADVANCED -->
-      <div class="pricing-card" data-card="advanced">
-        <div class="plan-name">Advanced</div>
-        <div class="plan-tagline">Software plus expert eyes on every application</div>
-        <div class="plan-price">
-          <span class="plan-price-period" data-from>from</span>
-          <span class="plan-price-amount" data-price="advanced">$20K</span>
-          <span class="plan-price-period" data-per>/ year</span>
-        </div>
-        <div class="plan-price-note">Billed annually, unlimited staff seats included</div>
-        <div class="plan-divider"></div>
-        <div class="plan-includes-label">Everything in Basic, plus</div>
-        <ul class="plan-features">
+    <!-- ADVANCED (FEATURED) -->
+    <div class="pricing-card featured">
+      <div class="featured-badge">Recommended</div>
+      <div class="plan-name">Advanced</div>
+      <div class="plan-tagline">Software plus expert eyes<br/>on every application</div>
+      <div class="plan-price">
+        <span class="plan-price-amount" data-price="advanced">$50K</span>
+        <span class="plan-price-period">/ year</span>
+      </div>
+      <div class="plan-price-note">Billed annually &mdash; unlimited staff seats included</div>
+      <div class="plan-divider"></div>
+      <div class="plan-includes-label">Everything in Basic, plus</div>
+      <ul class="plan-features">
         <li>
           <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span><strong>Entitlement &amp; PFC tracker</strong> &mdash; balances and expirations at a glance<span class="soon-pill">Coming soon</span></span>
@@ -532,24 +479,49 @@
           <span>Annual CIP review session with our team</span>
         </li>
       </ul>
-        <a class="btn-plan btn-plan-outline" data-cta="advanced" href="/demo">Request a Demo</a>
-      </div>
+      <a class="btn-plan btn-plan-filled" data-cta="advanced" href="/demo">Request a Demo</a>
     </div>
-  </div>
 
-  <!-- EVERY PRICE (rows are built from PRICING in the script below) -->
-  <div class="rates">
-    <h2>Every price, by type of airport</h2>
-    <p>Yearly prices. Two out of three airports in the FAA's NPIAS are in the first row.</p>
-    <table>
-      <thead><tr>
-        <th scope="col">Airport type</th>
-        <th scope="col">Basic<span>Software</span></th>
-        <th scope="col">Advanced<span>Software and expert review</span></th>
-        <th scope="col">Premium<span>Software and our team</span></th>
-      </tr></thead>
-      <tbody id="rates-body"></tbody>
-    </table>
+    <!-- PREMIUM -->
+    <div class="pricing-card">
+      <div class="plan-name">Premium</div>
+      <div class="plan-tagline">Done for you —<br/>we run your CIP and grants</div>
+      <div class="plan-price">
+        <span class="plan-price-amount" data-price="premium">$80K</span>
+        <span class="plan-price-period">/ year</span>
+      </div>
+      <div class="plan-price-note">Billed annually &mdash; unlimited staff seats included</div>
+      <div class="plan-divider"></div>
+      <div class="plan-includes-label">Everything in Advanced, plus</div>
+      <ul class="plan-features">
+        <li>
+          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Done-for-you management by FAA grant &amp; CIP experts</strong> — your whole program, formulation through closeout, run directly in AirportsCIP</span>
+        </li>
+        <li>
+          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>We prepare and submit grant applications</strong> on your behalf, and handle drawdowns and closeout</span>
+        </li>
+        <li>
+          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Flat annual fee — not consultant hourly rates.</strong> No surprise invoices, just a price you can plan around</span>
+        </li>
+        <li>
+          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>Project exhibit development included, as needed</span>
+        </li>
+        <li>
+          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>Dedicated account manager and direct phone access</span>
+        </li>
+        <li>
+          <span class="check check-green"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Priority support</strong> — need something above and beyond? No sweat, we've got it</span>
+        </li>
+      </ul>
+      <a class="btn-plan btn-plan-outline" data-cta="premium" href="/demo">Request a Demo</a>
+    </div>
+
   </div>
 
   <div class="compare-note">
@@ -557,24 +529,27 @@
     All plans are billed annually. Multi-year commitments available. Contact us for custom enterprise pricing.
   </div>
   <div class="compare-note" style="margin-top:8px;">
+    Less than the cost of a single consultant-prepared grant application.
+  </div>
+  <div class="compare-note" style="margin-top:8px;">
     Between budget cycles? Start now and talk to us about timing payment with your next grant or fiscal year.
   </div>
   <div class="compare-note" style="margin-top:8px;">
-    <span>Operate multiple airports? Multi-airport system discounts available &mdash;&nbsp;<a href="/demo" style="color:var(--blue);text-decoration:underline;">let's talk</a>.</span>
+    Operate multiple airports? Multi-airport system discounts available &mdash;&nbsp;<a href="/demo" style="color:var(--blue);text-decoration:underline;">let's talk</a>.
   </div>
 </section>
 
 <!-- COMPARISON TABLE -->
 <section class="compare-section">
   <div class="container">
-    <h2>Compare plans side by side</h2>
+    <h2>Compare plans <em>side by side</em></h2>
     <table class="compare-table">
       <thead>
         <tr>
           <th></th>
           <th>Basic</th>
-          <th>Advanced</th>
-          <th class="col-featured">Premium</th>
+          <th class="col-featured">Advanced</th>
+          <th>Premium</th>
         </tr>
       </thead>
       <tbody>
@@ -694,10 +669,6 @@
     <h2>Common questions</h2>
     <div class="faq-grid">
       <div class="faq-item">
-        <h3>Why does the price depend on our airport?</h3>
-        <p>Smaller airports usually have only one or two grants a year, so there is less work to do and the price is lower. We use the role the FAA gives your airport in the NPIAS, so airports of the same type pay the same price.</p>
-      </div>
-      <div class="faq-item">
         <h3>How many staff members can use the platform?</h3>
         <p>Every plan includes unlimited staff seats. Your entire team — grant managers, planners, finance staff, consultants — can all access the platform at no additional cost.</p>
       </div>
@@ -756,54 +727,58 @@
   //   2 = National, Regional, Nonhub & Small Hub (Small Hub is priced separately via role)
   //   3 = Medium & Large Hub (custom pricing)
   var PRICING = {
-    cat1: { label: "Local, Basic & Unclassified", note: "Smaller general aviation airports", basic: 10000, advanced: 20000, premium: 30000 },
-    cat2: { label: "Regional, National & Nonhub", note: "Busier general aviation and nonhub airports", basic: 20000, advanced: 50000, premium: 80000 },
-    smallhub: { label: "Small Hub", basic: 30000, advanced: 75000, noPremium: true },
-    cat3: { label: "Medium & Large Hub", custom: true, noPremium: true }
+    cat1: { label: "Unclassified, Basic & Local",            basic: 10000, advanced: 20000, premium: 30000 },
+    cat2: { label: "National, Regional & Nonhub",            basic: 20000, advanced: 50000, premium: 80000 },
+    smallhub: { label: "Small Hub",                         basic: 30000, advanced: 75000, noPremium: true },
+    cat3: { label: "Medium & Large Hub",                     custom: true, noPremium: true }
   };
   var PLANS = ["basic", "advanced", "premium"];
 
+  var DEFAULT_BUCKET = "cat2"; // matches the static HTML prices
+
   var input    = document.getElementById("airport-search");
   var dropdown = document.getElementById("finder-dropdown");
-  var title    = document.getElementById("plans-title");
-  var sub      = document.getElementById("plans-sub");
-  var selfTitle = document.getElementById("self-title");
-  var ORIG = { title: title.textContent, sub: sub.textContent, self: selfTitle.textContent };
+  var chip     = document.getElementById("finder-chip");
 
   function fmtPrice(v) {
     var k = v / 1000;
     return "$" + (k % 1 ? k.toFixed(1) : k) + "K";
   }
 
-  // Every-price table, smallest airports first
-  document.getElementById("rates-body").innerHTML = Object.keys(PRICING).map(function (b) {
-    var p = PRICING[b];
-    return '<tr data-bucket="' + b + '"><th scope="row">' + esc(p.label) + (p.note ? "<span>" + esc(p.note) + "</span>" : "") + "</th>" +
-      PLANS.map(function (plan) {
-        if (plan === "premium" && p.noPremium) return '<td class="na">Not offered</td>';
-        return p.custom ? '<td class="na">Custom</td>' : "<td>" + fmtPrice(p[plan]) + "</td>";
-      }).join("") + "</tr>";
-  }).join("");
-
-  // bucket = null shows the starting ("from") prices, which are the cat1 prices
   function applyBucket(bucket) {
-    var p = PRICING[bucket || "cat1"];
+    var p = PRICING[bucket];
     PLANS.forEach(function (plan) {
-      var card = document.querySelector('[data-card="' + plan + '"]');
-      card.hidden = plan === "premium" && !!p.noPremium; // Premium isn't offered to hub airports for now
-      card.querySelector("[data-price]").textContent = p.custom ? "Custom" : fmtPrice(p[plan]);
-      card.querySelector("[data-from]").hidden = !!bucket;
-      card.querySelector("[data-per]").hidden = !!p.custom;
-      if (plan !== "premium") card.querySelector("[data-cta]").textContent = p.custom ? "Talk to Us" : "Request a Demo";
-    });
-    document.getElementById("alt-price").textContent = p.custom ? "" : fmtPrice(p.basic);
-    document.getElementById("alt-from").hidden = !!bucket;
-    selfTitle.textContent = p.noPremium ? "Plans for hub airports" : ORIG.self;
-    document.querySelectorAll("#rates-body tr").forEach(function (tr) {
-      tr.classList.toggle("mine", tr.dataset.bucket === bucket);
+      var amt = document.querySelector('[data-price="' + plan + '"]');
+      var per = amt.parentElement.querySelector(".plan-price-period");
+      var btn = document.querySelector('[data-cta="' + plan + '"]');
+      var note = amt.closest(".pricing-card") && amt.closest(".pricing-card").querySelector(".plan-price-note");
+      if (note) {
+        if (!note.dataset.orig) note.dataset.orig = note.innerHTML;
+        note.innerHTML = note.dataset.orig;
+      }
+      btn.style.pointerEvents = "";
+      btn.style.opacity = "";
+      btn.removeAttribute("aria-disabled");
+      if (plan === "premium" && p.noPremium) {
+        // Done-for-you Premium isn't offered to hub airports (small, medium, large) for now.
+        amt.textContent = "\u2014";
+        per.style.display = "none";
+        btn.textContent = "Not available for hub airports";
+        if (note) note.textContent = "Not currently offered to hub airports";
+        btn.style.pointerEvents = "none";
+        btn.style.opacity = "0.55";
+        btn.setAttribute("aria-disabled", "true");
+      } else if (p.custom) {
+        amt.textContent = "Custom";
+        per.style.display = "none";
+        btn.textContent = "Talk to Us";
+      } else {
+        amt.textContent = fmtPrice(p[plan]);
+        per.style.display = "";
+        btn.textContent = "Request a Demo";
+      }
     });
   }
-  applyBucket(null);
 
   // ── Airport data: lazy-loaded on first interaction with the search field ──
   var airports = null, loadPromise = null;
@@ -815,7 +790,7 @@
     }
     return loadPromise;
   }
-  input.addEventListener("focus", function () { loadData(); input.select(); });
+  input.addEventListener("focus", loadData);
 
   function search(q) {
     q = q.trim().toLowerCase();
@@ -884,28 +859,23 @@
     if (!e.target.closest(".finder-search")) hideDropdown();
   });
 
-  // ── Selected airport ──
+  // ── Selection chip ──
   function select(a) {
     if (!a) return;
     var bucket = a.role === "Small Hub" ? "smallhub" : "cat" + (a.cat || 2);
     hideDropdown();
-    input.value = a.name + " (" + a.locid + ")";
-    title.textContent = "Your price for " + a.name + " (" + a.locid + ")";
-    sub.innerHTML = esc(a.city) + ", " + esc(a.state) + ". NPIAS role: " + esc(a.role) + ". " +
-      (PRICING[bucket].noPremium ? "Our Premium plan isn't offered to hub airports right now. " : "") +
-      '<button type="button" class="linkbtn">Look up another airport</button>';
-    sub.querySelector("button").addEventListener("click", clearAirport);
-    applyBucket(bucket);
-    input.blur();
-    document.getElementById("plans").scrollIntoView();
-  }
-  function clearAirport() {
-    title.textContent = ORIG.title;
-    sub.textContent = ORIG.sub;
     input.value = "";
-    applyBucket(null);
-    window.scrollTo(0, 0);
-    input.focus({ preventScroll: true });
+    chip.innerHTML = "<span><strong>" + esc(a.name) + " (" + esc(a.locid) + ")</strong> &mdash; " +
+      esc(a.role) + " &middot; " + esc(a.city) + ", " + esc(a.state) + "</span>" +
+      '<button type="button" class="finder-chip-clear" aria-label="Clear selected airport">&times;</button>';
+    chip.hidden = false;
+    chip.querySelector(".finder-chip-clear").addEventListener("click", clearChip);
+    applyBucket(bucket);
+  }
+  function clearChip() {
+    chip.hidden = true;
+    chip.innerHTML = "";
+    applyBucket(DEFAULT_BUCKET);
   }
 })();
 </script>
