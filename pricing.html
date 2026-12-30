@@ -66,36 +66,12 @@
     }
     .btn-nav:hover { background: var(--blue-light); }
 
-    /* ── HERO ── */
-    .pricing-hero {
-      background: var(--navy); padding: 48px 2rem 56px; text-align: center;
-      position: relative; overflow: hidden;
-    }
-    .pricing-hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: repeating-linear-gradient(90deg, transparent, transparent 119px, rgba(255,255,255,0.018) 119px, rgba(255,255,255,0.018) 120px);
-      pointer-events: none;
-    }
-    .pricing-hero-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
     .section-eyebrow {
       font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
       color: #93c5fd; margin-bottom: 14px; display: block;
     }
-    .pricing-hero h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(36px, 5vw, 58px); font-weight: 600;
-      line-height: 1.1; letter-spacing: -0.02em; color: #fff; margin-bottom: 18px;
-    }
-    .pricing-hero h1 em { font-style: italic; color: #93c5fd; }
-    .pricing-hero-flat { font-size: 19px; line-height: 1.55; color: rgba(255,255,255,0.88); margin-bottom: 18px; }
-    .pricing-hero-flat strong { font-weight: 600; color: #fff; }
-    .pricing-hero-sub {
-      font-size: 18px; color: rgba(255,255,255,0.55); line-height: 1.65;
-    }
-
     /* ── PRICING CARDS ── */
-    .pricing-section { padding: 48px 2rem 96px; background: var(--gray-50); }
+    .pricing-section { padding: 64px 2rem 96px; background: var(--gray-50); }
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -279,7 +255,12 @@
 
     /* ── AIRPORT FINDER ── */
     .pricing-finder { max-width: 640px; margin: 0 auto 56px; text-align: center; }
-    .finder-heading { font-family: var(--font-serif); font-size: 24px; font-weight: 600; margin-bottom: 16px; }
+    .finder-heading {
+      font-family: var(--font-serif); font-size: clamp(32px, 4.5vw, 46px); font-weight: 600;
+      line-height: 1.15; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 14px;
+    }
+    .finder-flat { font-size: 18px; line-height: 1.55; color: var(--text-muted); margin-bottom: 28px; }
+    .finder-flat strong { font-weight: 600; color: var(--text); }
     .finder-search { position: relative; }
     #airport-search {
       width: 100%; padding: 13px 18px; font: inherit; font-size: 15px;
@@ -350,24 +331,13 @@
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="pricing-hero">
-  <div class="pricing-hero-inner">
-    <h1>The right level of support<br/><em>for your airport</em></h1>
-    <p class="pricing-hero-flat"><strong>Flat annual fee &mdash; not consultant hourly rates.</strong> No surprise invoices, just a price you can plan around.</p>
-    <p class="pricing-hero-sub">
-      Start with the software. Add expert review. Or let us handle the grants entirely.
-      Every plan includes unlimited staff access and full CIP management.
-    </p>
-  </div>
-</section>
-
 <!-- PRICING CARDS -->
 <section class="pricing-section">
 
   <!-- AIRPORT FINDER -->
   <div class="pricing-finder">
-    <h3 class="finder-heading">Find your airport's pricing</h3>
+    <h1 class="finder-heading">Find your airport's pricing</h1>
+    <p class="finder-flat"><strong>Flat annual fee &mdash; not consultant hourly rates.</strong> No surprise invoices, just a price you can plan around.</p>
     <div class="finder-search">
       <input id="airport-search" type="text" placeholder="Enter your LOCID (e.g. TPH)"
              autocomplete="off" spellcheck="false" aria-label="Find your airport's pricing" />
