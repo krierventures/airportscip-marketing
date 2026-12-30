@@ -3,7 +3,7 @@
 Static HTML site for **airportscip.com** (apex). Deployed on Vercel; pushing to `main` auto-deploys. `vercel.json` enables `cleanUrls` (`/demo` → `demo.html`) and a `/pricing` rewrite.
 
 - `index.html` — homepage
-- `pricing.html` — pricing page with NPIAS-based dynamic pricing (see below)
+- `pricing.html` — pricing page: airport lookup first, then plans and an every-price table, all driven by NPIAS-based pricing (see below)
 - `demo.html` — demo scheduling page (Cal.com embed)
 - `footer.js` — shared footer injected on every page (edit the footer here, not per-page)
 
